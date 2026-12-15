@@ -7,11 +7,16 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -29,6 +34,12 @@ jobs:
           assert expected.issubset(df.columns), f"Missing source columns: {expected-set(df.columns)}"
           print(f"Verified {len(df):,} source rows and required columns")
           PY
+      - name: Publish MySQL import CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/online_retail_mysql.csv
+          git diff --cached --quiet || (git commit -m "Publish verified UCI MySQL import CSV" && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: mysql-retail-import-csv
