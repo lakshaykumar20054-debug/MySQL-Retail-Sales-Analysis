@@ -19,3 +19,8 @@ No real personal, financial-account or patient information is used.
 Open [index.html](index.html) for the responsive HTML/CSS project preview.
 
 Author: Lakshay Kumar · https://github.com/lakshaykumar20054-debug
+
+
+
+## Genuine public dataset (UCI Online Retail)
+Load `data/online_retail_sample_1000.csv` (1,000 source rows) for the SQL exercises. Source and licence details are in `DATA_SOURCE.md`. The earlier `retail_sales.csv` is a synthetic demo dataset, not the real source. Preserve cancellation invoices and negative quantities in the raw table; create a documented clean view for sales-only analysis.
