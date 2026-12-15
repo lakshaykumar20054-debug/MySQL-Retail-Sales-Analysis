@@ -1,12 +1,20 @@
-# Retail Sales Database & Business Analysis (MySQL)
+# Retail Sales Analysis — MySQL
 
-## Dataset source
-UCI Online Retail: https://archive.ics.uci.edu/dataset/352/online+retail
+## Dataset and attribution
+- UCI Machine Learning Repository: Online Retail
+- Dataset page: https://archive.ics.uci.edu/dataset/352/online+retail
+- DOI: https://doi.org/10.24432/C5BW33
+- License: CC BY 4.0; cite UCI when reusing.
+- The source contains 541,909 historical transaction rows (2010–2011).
 
-Import the source workbook as CSV. Historical transaction dataset, 541,909 rows, CC BY 4.0.
+## Reproducible workflow
+1. Install Python packages: `python -m pip install pandas openpyxl`.
+2. Run `python prepare_mysql_data.py` to download the official workbook and export a MySQL-ready CSV.
+3. Run `schema.sql` in MySQL Workbench.
+4. Import `data/online_retail_mysql.csv` into `retail_sales`, mapping the eight source columns.
+5. Run `analysis_queries.sql`.
 
-## Project workflow
-See the reproducible analysis artifact in project_artifacts/retail_analysis.sql. Download the source dataset from the provider before running/importing it. Keep the original source citation and license with any derived work.
+## Analysis
+Data quality, sales KPIs, monthly revenue, top countries, top products, customer lifetime revenue and weekday revenue.
 
-## Current delivery status
-The README and project artifact are being added to this repository. Binary workbook/dashboard files and verified screenshots are not claimed as complete unless they are present in the repository.
+**Metric note:** Revenue is Quantity × UnitPrice. The source has no product cost, so profit is not calculated. Cancelled invoices and non-positive sales lines are excluded from sales KPIs.
