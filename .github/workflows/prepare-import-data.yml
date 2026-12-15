@@ -1,0 +1,35 @@
+name: Prepare MySQL retail import data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install preparation dependencies
+        run: python -m pip install pandas openpyxl
+      - name: Download UCI source and export MySQL CSV
+        run: python prepare_mysql_data.py
+      - name: Verify export
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          df = pd.read_csv("data/online_retail_mysql.csv")
+          assert len(df) == 541909, f"Expected 541,909 source rows; got {len(df):,}"
+          expected = {"InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"}
+          assert expected.issubset(df.columns), f"Missing source columns: {expected-set(df.columns)}"
+          print(f"Verified {len(df):,} source rows and required columns")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mysql-retail-import-csv
+          path: data/online_retail_mysql.csv
