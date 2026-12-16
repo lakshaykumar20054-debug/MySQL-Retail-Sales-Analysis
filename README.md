@@ -1,5 +1,8 @@
 # Retail Sales Database & Business Analysis (MySQL)
 
+**Live demo:** https://lakshaykumar20054-debug.github.io/project-demos/MySQL-Retail-Sales-Analysis/  
+**GitHub repository:** https://github.com/lakshaykumar20054-debug/MySQL-Retail-Sales-Analysis
+
 A recruiter-ready SQL portfolio project using the UCI Online Retail transaction dataset. It builds a MySQL database, preserves raw transactions, separates cancellations from valid sales, and answers business questions with aggregations, CTEs, views, and window functions.
 
 ## Project highlights
