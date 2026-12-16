@@ -80,6 +80,7 @@ function renderDashboard() {
   const sales = validSales(selected);
   const revenue = sales.reduce((s,r) => s + lineRevenue(r), 0);
   setText("revenueKpi", money(revenue));
+  setText("heroRevenue", money(revenue));
   setText("ordersKpi", new Set(sales.map(r => r.InvoiceNo)).size.toLocaleString("en-GB"));
   setText("customersKpi", new Set(sales.map(r => r.CustomerID).filter(Boolean)).size.toLocaleString("en-GB"));
   setText("unitsKpi", sales.reduce((s,r) => s + Number(r.Quantity), 0).toLocaleString("en-GB"));
