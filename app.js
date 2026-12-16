@@ -63,7 +63,8 @@ function renderTrend(rows) {
 }
 function renderTable(rows) {
   const body = document.getElementById("transactionsBody"); body.replaceChildren();
-  const sorted = [...rows].sort((a,b) => b.InvoiceDate.localeCompare(a.InvoiceDate)).slice(0,10);
+  const timestamp = r => { const [m,d,y] = r.InvoiceDate.split(" ")[0].split("/"); const [h,minute] = (r.InvoiceDate.split(" ")[1] || "00:00").split(":"); return Date.UTC(Number("20"+y),Number(m)-1,Number(d),Number(h),Number(minute)); };
+  const sorted = [...rows].sort((a,b) => timestamp(b)-timestamp(a)).slice(0,10);
   setText("tableCount", sorted.length + " ROWS");
   if (!sorted.length) { const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=6; td.textContent="No transactions match this filter."; tr.append(td); body.append(tr); return; }
   sorted.forEach(r => {
