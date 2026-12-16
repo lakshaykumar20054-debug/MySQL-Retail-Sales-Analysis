@@ -2,10 +2,6 @@ name: Prepare MySQL retail import data
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: write
@@ -21,25 +17,25 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install preparation dependencies
-        run: python -m pip install pandas openpyxl
+        run: python -m pip install -r requirements.txt
       - name: Download UCI source and export MySQL CSV
         run: python prepare_mysql_data.py
-      - name: Verify export
+      - name: Verify full source export
         run: |
           python - <<'PY'
           import pandas as pd
           df = pd.read_csv("data/online_retail_mysql.csv")
-          assert len(df) == 541909, f"Expected 541,909 source rows; got {len(df):,}"
+          assert len(df) == 541909, f"Expected 541,909 rows; got {len(df):,}"
           expected = {"InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"}
-          assert expected.issubset(df.columns), f"Missing source columns: {expected-set(df.columns)}"
-          print(f"Verified {len(df):,} source rows and required columns")
+          assert expected.issubset(df.columns), f"Missing columns: {expected-set(df.columns)}"
+          print(f"Verified {len(df):,} source rows and all required fields")
           PY
-      - name: Publish MySQL import CSV
+      - name: Publish regenerated full import CSV
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/online_retail_mysql.csv
-          git diff --cached --quiet || (git commit -m "Publish verified UCI MySQL import CSV" && git push)
+          git diff --cached --quiet || (git commit -m "Refresh verified UCI MySQL import CSV" && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: mysql-retail-import-csv
