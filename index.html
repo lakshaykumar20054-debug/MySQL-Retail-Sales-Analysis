@@ -1,3 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail Sales Database & Business Analysis | Lakshay Kumar</title><link rel="stylesheet" href="styles.css"></head><body><main class="wrap"><header class="hero"><span class="tag">MYSQL PROJECT · MySQL</span><h1>Retail Sales Database & Business Analysis</h1><p>Build a relational retail database and answer business questions with joins, aggregations, CTEs and window functions.</p><a class="btn" href="retail_sales.csv">Open sample dataset</a><a class="btn alt" href="README.md">Project README</a></header><section class="grid"><div class="metric"><strong>24</strong><small>Sample records</small></div><div class="metric"><strong>8</strong><small>Data fields</small></div><div class="metric"><strong>MySQL</strong><small>Primary tool</small></div></section><section class="panel"><h2>Analysis workflow</h2><p>Import the CSV, validate data types and quality, build summary measures, compare groups and trends, then present evidence-based insights.</p><div>sale id<div class="bar"><i style="--w:38%"></i></div></div><div>sale date<div class="bar"><i style="--w:50%"></i></div></div><div>customer id<div class="bar"><i style="--w:62%"></i></div></div><div>product<div class="bar"><i style="--w:74%"></i></div></div><div>category<div class="bar"><i style="--w:86%"></i></div></div><p>All records are synthetic and provided for educational portfolio use only.</p></section><footer>Created by Lakshay Kumar · Data Analytics Portfolio</footer>
-<section class="panel" style="margin-top:18px;padding:14px"><h2>Dashboard visual preview</h2><img src="assets/dashboard-preview.svg" alt="MySQL Retail Sales Analysis illustrative analytics dashboard preview" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid #23475b;margin:12px 0"><p><strong>Preview note:</strong> This is illustrative dashboard artwork, not a screenshot of a completed, data-validated report. See the README and source files for current project status.</p></section>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MySQL retail sales database and business analysis project by Lakshay Kumar using the UCI Online Retail dataset.">
+  <title>Retail Sales Database &amp; Business Analysis | Lakshay Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">LK</span><span>DATA ANALYTICS <small>PROJECT 06</small></span></a>
+      <div class="nav-links"><a href="#dashboard">Dashboard</a><a href="#method">Methodology</a><a href="#files">Project files</a></div>
+      <a class="github-link" href="https://github.com/lakshaykumar20054-debug/MySQL-Retail-Sales-Analysis" target="_blank" rel="noreferrer">View GitHub ↗</a>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> SQL · MYSQL 8 · PYTHON · BUSINESS ANALYSIS</div>
+        <h1>Retail Sales Database<br><em>&amp; Business Analysis</em></h1>
+        <p class="hero-desc">Turning raw retail transactions into structured data and clear business answers using MySQL, data validation, and analytical SQL.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#dashboard">Explore preview <span>↓</span></a>
+          <a class="secondary-btn" href="analysis_queries.sql" target="_blank">Explore SQL queries ↗</a>
+        </div>
+        <div class="hero-meta"><span>DATA SOURCE <b>UCI ONLINE RETAIL</b></span><span>PERIOD <b>2010–2011</b></span><span>AUTHOR <b>LAKSHAY KUMAR</b></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Retail data analysis illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="visual-card"><div class="visual-top"><span>REVENUE ANALYSIS</span><span class="live-dot">● SOURCE DATA</span></div>
+          <div class="visual-value">£24,705<span>.38</span></div><div class="visual-label">SAMPLE REVENUE · GBP</div>
+          <svg viewBox="0 0 420 130" role="img" aria-label="Illustrative trend line"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#45d6c5" stop-opacity=".28"/><stop offset="1" stop-color="#45d6c5" stop-opacity="0"/></linearGradient></defs><path d="M0 104 C35 88 48 96 76 72 S122 88 151 55 S201 76 228 42 S272 67 302 31 S359 46 420 8 L420 130 L0 130Z" fill="url(#fill)"/><path d="M0 104 C35 88 48 96 76 72 S122 88 151 55 S201 76 228 42 S272 67 302 31 S359 46 420 8" fill="none" stroke="#45d6c5" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="visual-bottom"><span>FIRST 1,000 ROWS</span><span>INTERACTIVE SAMPLE</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-head" id="dashboard"><div><div class="eyebrow">01 / DATA SNAPSHOT</div><h2>Retail performance overview</h2><p>Explore the first 1,000 rows of the original UCI dataset. Metrics update when you filter by country.</p></div>
+        <div class="filters"><label for="countryFilter">COUNTRY</label><select id="countryFilter"><option value="all">All countries</option></select></div>
+      </section>
+
+      <div class="sample-warning"><span>i</span><div><strong>Sample preview — not full-dataset results.</strong> The dashboard uses the first 1,000 original source rows for a fast browser demo. Run the SQL files against the full 541,909-row dataset for complete results.</div></div>
+
+      <section class="kpi-grid" aria-live="polite">
+        <article class="kpi-card"><div class="kpi-label">GROSS REVENUE <span>£</span></div><div class="kpi-value" id="revenueKpi">Loading…</div><div class="kpi-foot">Valid sales lines · GBP</div></article>
+        <article class="kpi-card"><div class="kpi-label">UNIQUE ORDERS <span>↗</span></div><div class="kpi-value" id="ordersKpi">—</div><div class="kpi-foot">Non-cancellation invoices</div></article>
+        <article class="kpi-card"><div class="kpi-label">IDENTIFIED CUSTOMERS <span>◎</span></div><div class="kpi-value" id="customersKpi">—</div><div class="kpi-foot">Distinct Customer IDs</div></article>
+        <article class="kpi-card"><div class="kpi-label">UNITS SOLD <span>▦</span></div><div class="kpi-value" id="unitsKpi">—</div><div class="kpi-foot">Positive sales quantities</div></article>
+      </section>
+
+      <section class="chart-grid">
+        <article class="panel trend-panel"><div class="panel-head"><div><span class="panel-kicker">SALES ACTIVITY</span><h3>Daily revenue trend</h3></div><span class="mini-tag">GBP (£)</span></div><div id="trendChart" class="trend-chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="panel-kicker">GEOGRAPHY</span><h3>Revenue by country</h3></div><span class="mini-tag">TOP 5</span></div><div id="countryChart" class="bar-list"></div></article>
+        <article class="panel product-panel"><div class="panel-head"><div><span class="panel-kicker">PRODUCT MIX</span><h3>Top products by revenue</h3></div><span class="mini-tag">TOP 5</span></div><div id="productChart" class="bar-list"></div></article>
+        <article class="panel quality-panel"><div class="panel-head"><div><span class="panel-kicker">DATA QUALITY</span><h3>Raw transaction checks</h3></div><span class="mini-tag">SAMPLE</span></div><div class="quality-stats"><div><strong id="rawRows">1,000</strong><span>Raw rows</span></div><div><strong id="validRows">989</strong><span>Valid sales lines</span></div><div><strong id="cancelRows">10</strong><span>Cancellation lines</span></div><div><strong id="missingRows">1</strong><span>Missing customer IDs</span></div></div><p class="quality-note">Cancellations and non-positive sales lines are retained in raw data and excluded from sales KPIs.</p></article>
+      </section>
+
+      <section class="panel transactions-panel"><div class="panel-head table-head"><div><span class="panel-kicker">TRANSACTION EXPLORER</span><h3>Recent sample transactions</h3></div><span class="mini-tag" id="tableCount">10 ROWS</span></div><div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>DATE</th><th>PRODUCT</th><th>COUNTRY</th><th>QTY</th><th class="right">LINE REVENUE</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="6">Loading source sample…</td></tr></tbody></table></div></section>
+
+      <section class="method-grid" id="method"><div class="method-copy"><div class="eyebrow">02 / ANALYTICAL APPROACH</div><h2>From raw rows<br>to reliable answers.</h2><p>The project keeps source transactions auditable, applies transparent sales rules in a reusable SQL view, and builds analysis on top of that consistent definition.</p><a class="text-link" href="insights.md">Read analysis guide ↗</a></div>
+        <div class="method-steps"><div><b>01</b><span><strong>Prepare &amp; validate</strong><small>Python and Pandas standardise source fields and export MySQL-ready CSV files.</small></span></div><div><b>02</b><span><strong>Model the database</strong><small>MySQL schema, generated line revenue, primary key, and query indexes.</small></span></div><div><b>03</b><span><strong>Analyse business performance</strong><small>Views, aggregations, CTEs, window functions, customer and product analysis.</small></span></div><div><b>04</b><span><strong>Check data quality</strong><small>Cancellation handling, missing IDs, invalid quantities, and documented limitations.</small></span></div></div>
+      </section>
+
+      <section class="files-section" id="files"><div class="section-head"><div><div class="eyebrow">03 / REPRODUCIBLE PROJECT</div><h2>Explore the project files</h2><p>Everything needed to recreate the database and run the analysis.</p></div></div>
+        <div class="file-grid"><a href="schema.sql"><span>SQL / 01</span><strong>Database schema</strong><small>Create the MySQL database and table ↗</small></a><a href="analysis_queries.sql"><span>SQL / 02</span><strong>Analysis queries</strong><small>Business questions and SQL logic ↗</small></a><a href="prepare_mysql_data.py"><span>PYTHON / 03</span><strong>Data preparation</strong><small>Reproducible UCI data export ↗</small></a><a href="README.md"><span>DOCS / 04</span><strong>Setup instructions</strong><small>Installation and recruiter walkthrough ↗</small></a><a href="DATA_SOURCE.md"><span>DATA / 05</span><strong>Dataset attribution</strong><small>Source, licence, and limitations ↗</small></a><a href="data/online_retail_sample_1000.csv"><span>CSV / 06</span><strong>Sample dataset</strong><small>First 1,000 genuine source rows ↗</small></a></div>
+      </section>
+      <section class="disclaimer"><strong>Important metric limitation</strong><p>The source provides quantity and unit price, but no product cost or operating expenses. This project reports revenue, not profit or profit margin.</p></section>
+    </main>
+    <footer><span>© 2026 Lakshay Kumar</span><span>DATA ANALYTICS PORTFOLIO · PROJECT 06</span><a href="https://github.com/lakshaykumar20054-debug/MySQL-Retail-Sales-Analysis" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a></footer>
+  </div>
+</body>
+</html>
